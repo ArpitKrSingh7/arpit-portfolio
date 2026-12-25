@@ -1,7 +1,7 @@
 import { fetchGitHubProfile, fetchContributions } from "../lib/github";
+import { GitHubIcon } from "./icons";
+import Stat from "./Stat";
 import GithubActivityClient, { type ContributionDay } from "./GithubActivityClient";
-
-const GITHUB_USERNAME = "ArpitKrSingh7";
 
 function getLast52Weeks(contributions: { date: string; count: number; level: number }[]): {
   weeks: ContributionDay[][];
@@ -68,14 +68,33 @@ export default async function GithubActivity() {
   const { weeks, total, longestStreak } = getLast52Weeks(contributions);
 
   return (
-    <GithubActivityClient
-      weeks={weeks}
-      total={total}
-      longestStreak={longestStreak}
-      username={GITHUB_USERNAME}
-      profileUrl={`https://github.com/${GITHUB_USERNAME}`}
-      publicRepos={profile?.public_repos ?? 0}
-      followers={profile?.followers ?? 0}
-    />
+    <div>
+      <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-6">
+        <div>
+          <h3 className="flex items-center gap-2 text-white/75">
+            <GitHubIcon className="h-5 w-5" />
+            GitHub
+          </h3>
+          <p className="mt-3 text-5xl font-semibold tracking-tight text-white">
+            {total.toLocaleString("en")}
+          </p>
+          <p className="mt-1 text-white/70">contributions in the last year</p>
+        </div>
+        <dl className="flex flex-wrap gap-x-10 gap-y-4">
+          <Stat value={`${longestStreak} days`} label="Longest streak" />
+          {profile && (
+            <>
+              <Stat value={String(profile.public_repos)} label="Public repos" />
+              <Stat value={String(profile.followers)} label="Followers" />
+            </>
+          )}
+        </dl>
+      </div>
+      <GithubActivityClient
+        weeks={weeks}
+        total={total}
+        today={new Date().toISOString().split("T")[0]}
+      />
+    </div>
   );
 }

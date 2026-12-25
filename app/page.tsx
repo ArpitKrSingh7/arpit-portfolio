@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import Navbar from "./components/Navbar";
 import Intro from "./components/Intro";
@@ -8,12 +7,9 @@ import GithubActivity from "./components/GithubActivity";
 import LeetCodeStats from "./components/LeetCodeStats";
 import Experience from "./components/Experience";
 import QuickCall from "./components/QuickCall";
+import Section from "./components/Section";
 import Footer from "./components/Footer";
 import { personal, siteUrl, socialLinks } from "./lib/data";
-
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
 
 function SectionSkeleton() {
   return (
@@ -28,22 +24,8 @@ function SectionSkeleton() {
   );
 }
 
-function GithubSkeleton() {
-  return (
-    <div className="max-w-5xl w-full mx-auto px-5 sm:px-6 py-10">
-      <div className="h-6 w-40 bg-white/5 rounded mb-4 animate-pulse" />
-      <div className="w-full h-48 rounded-xl border border-white/[0.08] bg-white/[0.02] animate-pulse" />
-    </div>
-  );
-}
-
-function LeetCodeSkeleton() {
-  return (
-    <div className="max-w-5xl w-full mx-auto px-5 sm:px-6 py-10">
-      <div className="h-6 w-32 bg-white/5 rounded mb-4 animate-pulse" />
-      <div className="w-full h-32 rounded-xl border border-white/[0.08] bg-white/[0.02] animate-pulse" />
-    </div>
-  );
+function ActivitySkeleton() {
+  return <div className="h-56 animate-pulse rounded-2xl bg-white/5" />;
 }
 
 export default function Home() {
@@ -99,12 +81,38 @@ export default function Home() {
         </Suspense>
         <Experience />
         <TechStack />
-        <Suspense fallback={<GithubSkeleton />}>
-          <GithubActivity />
-        </Suspense>
-        <Suspense fallback={<LeetCodeSkeleton />}>
-          <LeetCodeStats />
-        </Suspense>
+        <Section
+          title="Coding activity"
+          action={
+            <p className="flex gap-5 text-sm text-cyan-300">
+              <a
+                href={socialLinks.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:underline"
+              >
+                GitHub profile
+              </a>
+              <a
+                href={socialLinks.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline-offset-4 hover:underline"
+              >
+                LeetCode profile
+              </a>
+            </p>
+          }
+        >
+          <Suspense fallback={<ActivitySkeleton />}>
+            <GithubActivity />
+          </Suspense>
+          <div className="mt-12 border-t border-white/10 pt-12">
+            <Suspense fallback={<ActivitySkeleton />}>
+              <LeetCodeStats />
+            </Suspense>
+          </div>
+        </Section>
         <QuickCall />
       </div>
 

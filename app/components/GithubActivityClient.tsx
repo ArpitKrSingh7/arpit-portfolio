@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export type ContributionDay = {
   date: string;
@@ -8,198 +8,162 @@ export type ContributionDay = {
   level: 0 | 1 | 2 | 3 | 4;
 };
 
-const levelClasses: Record<number, string> = {
-  0: "bg-black/5 dark:bg-white/5",
-  1: "bg-emerald-500/35 dark:bg-emerald-500/35",
-  2: "bg-emerald-500/55 dark:bg-emerald-500/55",
-  3: "bg-emerald-500/75 dark:bg-emerald-500/75",
-  4: "bg-emerald-500/95 dark:bg-emerald-500/95",
-};
-
-const MONTHS = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
+// One hue, dark to light: brighter means more contributions.
+const levelClasses = [
+  "bg-[#1b2f42]",
+  "bg-[#1f6076]",
+  "bg-[#2688a0]",
+  "bg-[#38b8cf]",
+  "bg-[#8af2ff]",
 ];
+
+const monthFormat = new Intl.DateTimeFormat("en", {
+  month: "short",
+  timeZone: "UTC",
+});
+const dayFormat = new Intl.DateTimeFormat("en", {
+  weekday: "short",
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+const contributions = (count: number) =>
+  `${count.toLocaleString("en")} contribution${count === 1 ? "" : "s"}`;
 
 export default function GithubActivityClient({
   weeks,
   total,
-  longestStreak,
-  username,
-  profileUrl,
-  publicRepos,
-  followers,
+  today,
 }: {
   weeks: ContributionDay[][];
   total: number;
-  longestStreak: number;
-  username: string;
-  profileUrl: string;
-  publicRepos: number;
-  followers: number;
+  today: string;
 }) {
+  const scroller = useRef<HTMLDivElement>(null);
   const [tooltip, setTooltip] = useState<{
-    text: string;
+    day: ContributionDay;
     x: number;
     y: number;
   } | null>(null);
 
-  const monthLabels: { label: string; index: number }[] = [];
-  weeks.forEach((week, wi) => {
-    const firstDay = week.find((d) => d.date);
-    if (firstDay) {
-      const month = new Date(firstDay.date).getMonth();
-      const prev = wi > 0 ? new Date(weeks[wi - 1][0].date).getMonth() : -1;
-      if (month !== prev) monthLabels.push({ label: MONTHS[month], index: wi });
-    }
-  });
+  // On narrow screens the calendar scrolls; start at the most recent weeks.
+  useEffect(() => {
+    const el = scroller.current;
+    if (el) el.scrollLeft = el.scrollWidth;
+  }, []);
 
-  // A partial first month sits too close to the next label to be readable.
-  if (monthLabels.length > 1 && monthLabels[1].index - monthLabels[0].index < 3) {
-    monthLabels.shift();
+  const months = weeks
+    .map((week, index) => ({
+      index,
+      label: monthFormat.format(new Date(week[0].date)),
+    }))
+    .filter((m, i, all) => i === 0 || m.label !== all[i - 1].label)
+    // A partial month sits too close to the next label to be readable.
+    .filter((m, i, all) => (all[i + 1]?.index ?? weeks.length) - m.index >= 3);
+
+  const byMonth = new Map<string, number>();
+  for (const day of weeks.flat()) {
+    const key = day.date.slice(0, 7);
+    byMonth.set(key, (byMonth.get(key) ?? 0) + day.count);
   }
 
+  const columns = {
+    gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))`,
+  };
+
   return (
-    <section className="max-w-5xl w-full mx-auto px-5 sm:px-6 py-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-semibold tracking-tight text-black dark:text-white">GitHub Activity</h2>
-          <p className="text-sm mt-1 text-black/40 dark:text-white/60">
-            {total.toLocaleString()} contributions in the last year
-          </p>
-        </div>
-        <a
-          href={profileUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-xs transition-colors duration-150 hover:text-black/70 dark:hover:text-white/70 text-black/35 dark:text-white/60"
+    <div className="mt-8">
+      <div
+        ref={scroller}
+        className="custom-scrollbar overflow-x-auto pb-2"
+        onScroll={() => setTooltip(null)}
+      >
+        <div
+          className="min-w-[760px]"
+          role="img"
+          aria-label={`Calendar of ${contributions(total)} on GitHub over the last year`}
         >
-          @{username} on GitHub →
-        </a>
-      </div>
-
-      <div className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-surface transition-colors duration-500">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Contributions</p>
-            <p className="text-xl font-semibold text-black dark:text-white">
-              {total.toLocaleString()}
-            </p>
+          <div className="mb-2 grid h-4 text-xs text-white/65" style={columns}>
+            {months.map((month) => (
+              <span
+                key={month.index}
+                className="whitespace-nowrap"
+                style={{ gridColumnStart: month.index + 1, gridRow: 1, width: 0 }}
+              >
+                {month.label}
+              </span>
+            ))}
           </div>
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Longest Streak</p>
-            <p className="text-xl font-semibold text-black dark:text-white">{longestStreak}d</p>
-          </div>
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Repos · Followers</p>
-            <p className="text-xl font-semibold text-black dark:text-white">
-              {publicRepos} · {followers}
-            </p>
-          </div>
-        </div>
-
-        <div className="overflow-x-auto custom-scrollbar pb-2">
-          <div className="min-w-max">
-            <div
-              className="flex mb-1"
-              style={{ gap: "4.85px", paddingLeft: "0px" }}
-            >
-              {weeks.map((_, wi) => {
-                const label = monthLabels.find((m) => m.index === wi);
-                return (
-                  <div
-                    key={wi}
-                    className="flex-shrink-0"
-                    style={{ width: "11px" }}
-                  >
-                    {label && (
-                      <span className="text-[10px] whitespace-nowrap text-black/30 dark:text-white/60">
-                        {label.label}
-                      </span>
-                    )}
-                  </div>
-                );
-              })}
-            </div>
-            <div className="flex" style={{ gap: "4.85px" }}>
-              {weeks.map((week, wi) => (
-                <div
-                  key={wi}
-                  className="flex flex-col flex-shrink-0"
-                  style={{ gap: "3px" }}
-                >
-                  {week.map((day, di) => (
+          <div
+            className="grid"
+            style={columns}
+            onPointerLeave={() => setTooltip(null)}
+          >
+            {weeks.map((week) => (
+              <div key={week[0].date}>
+                {week.map((day) =>
+                  day.date > today ? null : (
+                    // Padding keeps the hover area larger than the square.
                     <div
-                      key={di}
-                      className={`rounded-sm cursor-pointer transition-all duration-100 hover:ring-1 hover:ring-black/30 dark:hover:ring-white/30 ${levelClasses[day.level]}`}
-                      style={{
-                        width: "11px",
-                        height: "11px",
-                      }}
-                      onMouseEnter={(e) => {
+                      key={day.date}
+                      className="group p-[1.5px]"
+                      onPointerEnter={(e) => {
+                        const box = e.currentTarget.getBoundingClientRect();
                         setTooltip({
-                          text: `${day.count} contribution${day.count === 1 ? "" : "s"} on ${day.date}`,
-                          x: e.clientX,
-                          y: e.clientY - 36,
+                          day,
+                          x: box.left + box.width / 2,
+                          y: box.top,
                         });
                       }}
-                      onMouseMove={(e) => {
-                        setTooltip((prev) =>
-                          prev
-                            ? { ...prev, x: e.clientX, y: e.clientY - 36 }
-                            : prev,
-                        );
-                      }}
-                      onMouseLeave={() => setTooltip(null)}
-                    />
-                  ))}
-                </div>
-              ))}
-            </div>
+                    >
+                      <div
+                        className={`aspect-square rounded-[3px] group-hover:ring-2 group-hover:ring-white ${levelClasses[day.level]}`}
+                      />
+                    </div>
+                  )
+                )}
+              </div>
+            ))}
           </div>
         </div>
-
-        <div className="mt-4 flex items-center gap-3 text-xs text-black/40 dark:text-white/60">
-          <span>Less</span>
-          {[0, 1, 2, 3, 4].map((level) => (
-            <div
-              key={level}
-              className={`rounded-sm ${levelClasses[level]}`}
-              style={{
-                width: "11px",
-                height: "11px",
-              }}
-            />
-          ))}
-          <span>More</span>
-        </div>
       </div>
+
+      <div className="mt-3 flex items-center justify-end gap-1.5 text-xs text-white/65">
+        <span className="mr-1">Less</span>
+        {levelClasses.map((className) => (
+          <span key={className} className={`h-3 w-3 rounded-[3px] ${className}`} />
+        ))}
+        <span className="ml-1">More</span>
+      </div>
+
+      <table className="sr-only">
+        <caption>GitHub contributions by month</caption>
+        <tbody>
+          {[...byMonth].map(([month, count]) => (
+            <tr key={month}>
+              <th scope="row">{month}</th>
+              <td>{count}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       {tooltip && (
         <div
-          className="fixed z-50 px-2 py-1 rounded text-xs pointer-events-none"
+          className="pointer-events-none fixed z-50 -translate-x-1/2 -translate-y-full rounded-lg border border-white/20 bg-surface px-3 py-1.5 text-xs whitespace-nowrap text-white/70 shadow-lg"
           style={{
-            left: typeof window !== 'undefined' ? Math.max(80, Math.min(window.innerWidth - 80, tooltip.x)) : tooltip.x,
-            top: tooltip.y,
-            backgroundColor: "var(--tooltip-bg, #171717)",
-            border: "1px solid var(--tooltip-border, rgba(255,255,255,0.12))",
-            color: "var(--tooltip-color, rgba(255,255,255,0.9))",
-            transform: "translateX(-50%)",
+            left: Math.max(100, Math.min(window.innerWidth - 100, tooltip.x)),
+            top: tooltip.y - 6,
           }}
         >
-          {tooltip.text}
+          <strong className="block text-sm font-semibold text-white">
+            {contributions(tooltip.day.count)}
+          </strong>
+          {dayFormat.format(new Date(tooltip.day.date))}
         </div>
       )}
-    </section>
+    </div>
   );
 }

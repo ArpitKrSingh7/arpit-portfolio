@@ -1,21 +1,16 @@
-import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { pageMetadata } from "../lib/metadata";
 import ProjectGrid from "../components/ProjectGrid";
 import { projects } from "../lib/data";
 import { withRepoStats } from "../lib/github";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/projects",
   title: "Projects",
-  alternates: { canonical: "/projects" },
   description:
-    "Explore projects built by Arpit Kumar Singh — from full-stack web applications and RAG-powered AI tools to network security and real-time systems.",
-  openGraph: {
-    title: "Projects | Arpit Kumar Singh",
-    description:
-      "Explore projects built by Arpit Kumar Singh — full-stack apps, AI tools, and more.",
-  },
-};
+    "Projects by Arpit Kumar Singh: client websites, AI and RAG tools, network security research and real-time apps, with live demos and code.",
+});
 
 export default async function ProjectsPage() {
   const projectsWithStats = await withRepoStats(projects);

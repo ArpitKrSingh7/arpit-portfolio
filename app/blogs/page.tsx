@@ -1,11 +1,13 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { pageMetadata } from "../lib/metadata";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/blogs",
   title: "Blogs",
-  alternates: { canonical: "/blogs" },
-  description: "Technical blogs and learnings by Arpit Kumar Singh.",
-};
+  description:
+    "Technical blogs by Arpit Kumar Singh on system design and GenAI. Coming soon.",
+});
 
 export default function BlogsPage() {
   return (

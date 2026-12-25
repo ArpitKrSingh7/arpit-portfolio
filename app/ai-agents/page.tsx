@@ -1,13 +1,14 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import { pageMetadata } from "../lib/metadata";
 import { aiAgentProfile, siteUrl, socialLinks } from "../lib/data";
 
-export const metadata = {
+export const metadata = pageMetadata({
+  path: "/ai-agents",
   title: "AI Agent Profile",
-  alternates: { canonical: "/ai-agents" },
   description:
-    "Machine-readable profile for AI recruiters and agents. Experience, projects, skills, and contact information for Arpit Kumar Singh.",
-};
+    "Plain-text profile of Arpit Kumar Singh for AI agents and recruiters: experience, projects, skills and contact details.",
+});
 
 export default function AIAgentsPage() {
   const structuredData = {
