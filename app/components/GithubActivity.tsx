@@ -7,7 +7,6 @@ function getLast52Weeks(contributions: { date: string; count: number; level: num
   weeks: ContributionDay[][];
   total: number;
   longestStreak: number;
-  currentStreak: number;
 } {
   const today = new Date();
   const byDate: Record<string, { count: number; level: number }> = {};
@@ -46,7 +45,6 @@ function getLast52Weeks(contributions: { date: string; count: number; level: num
   // Compute streaks from all flat days in last 52 weeks
   const flatDays = weeks.flat();
   let longestStreak = 0;
-  let currentStreak = 0;
   let tempStreak = 0;
 
   flatDays.forEach((day) => {
@@ -58,17 +56,7 @@ function getLast52Weeks(contributions: { date: string; count: number; level: num
     }
   });
 
-  // Current streak: count backwards from today until a gap
-  const reversed = [...flatDays].reverse();
-  for (const day of reversed) {
-    if (day.count > 0) {
-      currentStreak += 1;
-    } else if (day.date !== today.toISOString().split("T")[0]) {
-      break;
-    }
-  }
-
-  return { weeks, total, longestStreak, currentStreak };
+  return { weeks, total, longestStreak };
 }
 
 export default async function GithubActivity() {
@@ -77,14 +65,13 @@ export default async function GithubActivity() {
     fetchContributions(),
   ]);
 
-  const { weeks, total, longestStreak, currentStreak } = getLast52Weeks(contributions);
+  const { weeks, total, longestStreak } = getLast52Weeks(contributions);
 
   return (
     <GithubActivityClient
       weeks={weeks}
       total={total}
       longestStreak={longestStreak}
-      currentStreak={currentStreak}
       username={GITHUB_USERNAME}
       profileUrl={`https://github.com/${GITHUB_USERNAME}`}
       publicRepos={profile?.public_repos ?? 0}

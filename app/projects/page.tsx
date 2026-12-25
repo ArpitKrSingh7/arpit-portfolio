@@ -1,14 +1,15 @@
+import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ProjectGrid from "../components/ProjectGrid";
 import { projects } from "../lib/data";
-import { fetchRepoStats } from "../lib/github";
-import ProjectCard, { type ProjectWithStats } from "../components/ProjectCard";
-import type { Metadata } from "next";
+import { withRepoStats } from "../lib/github";
 
 export const metadata: Metadata = {
   title: "Projects",
+  alternates: { canonical: "/projects" },
   description:
-    "Explore projects built by Arpit Kumar Singh — from full-stack web applications and RAG-powered AI tools to microservices and real-time systems.",
+    "Explore projects built by Arpit Kumar Singh — from full-stack web applications and RAG-powered AI tools to network security and real-time systems.",
   openGraph: {
     title: "Projects | Arpit Kumar Singh",
     description:
@@ -16,44 +17,22 @@ export const metadata: Metadata = {
   },
 };
 
-async function getProjectsWithStats(): Promise<ProjectWithStats[]> {
-  return Promise.all(
-    projects.map(async (project) => {
-      if (!project.githubRepo) return { ...project, stars: 0, forks: 0 };
-      const stats = await fetchRepoStats(project.githubRepo);
-      return { ...project, stars: stats.stars, forks: stats.forks };
-    })
-  );
-}
-
 export default async function ProjectsPage() {
-  const projectsWithStats = await getProjectsWithStats();
+  const projectsWithStats = await withRepoStats(projects);
 
   return (
-    <main
-      className="min-h-screen selection:bg-cyan-500/30 flex flex-col"
-      
-    >
+    <main className="min-h-screen selection:bg-cyan-500/30 flex flex-col">
       <Navbar />
-
-      <div className="flex-1 w-full">
-        <section className="max-w-4xl w-full mx-auto px-4 py-12 md:py-16">
-          <div className="mb-10">
-            <h1 className="text-3xl font-bold text-white mb-2">Projects</h1>
-            <p className="text-base text-white/50">
-              A comprehensive list of things I&apos;ve built, hacked together, and
-              shipped.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {projectsWithStats.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </section>
-      </div>
-
+      <section className="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-6 py-12 sm:py-16">
+        <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-white">
+          Projects
+        </h1>
+        <p className="mt-3 mb-8 max-w-xl text-lg text-white/70">
+          Client work, research, hackathon builds and things I made to learn how
+          they work.
+        </p>
+        <ProjectGrid projects={projectsWithStats} />
+      </section>
       <Footer />
     </main>
   );

@@ -13,7 +13,6 @@ export type GitHubProfile = {
 export type GitHubRepoStats = {
   stars: number;
   forks: number;
-  watchers: number;
 };
 
 export type GitHubContribution = {
@@ -36,21 +35,40 @@ export async function fetchGitHubProfile(): Promise<GitHubProfile | null> {
   }
 }
 
-export async function fetchRepoStats(repo: string): Promise<GitHubRepoStats> {
+// One request for every repo, instead of one per project card: the
+// unauthenticated GitHub API only allows 60 requests an hour.
+export async function withRepoStats<T extends { githubRepo?: string }>(
+  items: T[]
+): Promise<(T & GitHubRepoStats)[]> {
+  const stats = new Map<string, GitHubRepoStats>();
   try {
-    const res = await fetch(`https://api.github.com/repos/${repo}`, {
-      next: { revalidate: 3600 },
-    });
-    if (!res.ok) return { stars: 0, forks: 0, watchers: 0 };
-    const data = await res.json();
-    return {
-      stars: data.stargazers_count || 0,
-      forks: data.forks_count || 0,
-      watchers: data.watchers_count || 0,
-    };
+    const res = await fetch(
+      `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`,
+      { next: { revalidate: 3600 } }
+    );
+    if (res.ok) {
+      const repos: {
+        full_name: string;
+        stargazers_count: number;
+        forks_count: number;
+      }[] = await res.json();
+      for (const repo of repos) {
+        stats.set(repo.full_name.toLowerCase(), {
+          stars: repo.stargazers_count,
+          forks: repo.forks_count,
+        });
+      }
+    }
   } catch {
-    return { stars: 0, forks: 0, watchers: 0 };
+    // Cards simply render without counts.
   }
+  return items.map((item) => ({
+    ...item,
+    ...(stats.get(item.githubRepo?.toLowerCase() ?? "") ?? {
+      stars: 0,
+      forks: 0,
+    }),
+  }));
 }
 
 export async function fetchContributions(): Promise<GitHubContribution[]> {

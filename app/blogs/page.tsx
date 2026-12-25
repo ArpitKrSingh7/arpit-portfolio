@@ -2,7 +2,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 export const metadata = {
-  title: "Blogs | Arpit Kumar Singh",
+  title: "Blogs",
+  alternates: { canonical: "/blogs" },
   description: "Technical blogs and learnings by Arpit Kumar Singh.",
 };
 
@@ -16,7 +17,7 @@ export default function BlogsPage() {
       <div className="flex-1 w-full flex items-center justify-center px-4">
         <div className="text-center">
           <h1 className="text-3xl font-bold text-white mb-3">Blogs</h1>
-          <p className="text-white/50">Coming soon. Stay tuned.</p>
+          <p className="text-white/70">I&apos;m writing up some system design and GenAI breakdowns. Check back soon.</p>
         </div>
       </div>
       <Footer />

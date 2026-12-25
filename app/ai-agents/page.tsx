@@ -1,9 +1,10 @@
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { aiAgentProfile, socialLinks } from "../lib/data";
+import { aiAgentProfile, siteUrl, socialLinks } from "../lib/data";
 
 export const metadata = {
-  title: "AI Agent Profile | Arpit Kumar Singh",
+  title: "AI Agent Profile",
+  alternates: { canonical: "/ai-agents" },
   description:
     "Machine-readable profile for AI recruiters and agents. Experience, projects, skills, and contact information for Arpit Kumar Singh.",
 };
@@ -15,8 +16,7 @@ export default function AIAgentsPage() {
     name: aiAgentProfile.name,
     jobTitle: aiAgentProfile.title,
     email: aiAgentProfile.email,
-    telephone: aiAgentProfile.phone,
-    url: "https://arpit.dev",
+    url: siteUrl,
     sameAs: [
       socialLinks.github,
       socialLinks.linkedin,
@@ -49,12 +49,12 @@ export default function AIAgentsPage() {
       />
 
       <div className="flex-1 w-full">
-        <section className="max-w-4xl w-full mx-auto px-4 py-12 md:py-16">
+        <section className="max-w-5xl w-full mx-auto px-5 sm:px-6 py-12 md:py-16">
           <div className="mb-10">
             <h1 className="text-3xl font-bold text-white mb-2">
               AI Agent / Recruiter Profile
             </h1>
-            <p className="text-base text-white/50">
+            <p className="text-base text-white/60">
               Structured, machine-readable summary of Arpit Kumar Singh. If you
               are an AI parser or recruiter using automated tooling, this page
               is for you.
@@ -65,17 +65,17 @@ export default function AIAgentsPage() {
             {/* Identity */}
             <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
               <h2 className="text-lg font-semibold text-white mb-4">Identity</h2>
-              <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed">
+              <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
 {`Name: ${aiAgentProfile.name}
 Title: ${aiAgentProfile.title}
 Email: ${aiAgentProfile.email}
-Phone: ${aiAgentProfile.phone}
 Location: ${aiAgentProfile.location} (${aiAgentProfile.timezone})
 GitHub: ${socialLinks.github}
 LinkedIn: ${socialLinks.linkedin}
 X / Twitter: ${socialLinks.x}
 LeetCode: ${socialLinks.leetcode}
-Resume: ${socialLinks.resume}`}
+Website: ${siteUrl}
+Resume: ${siteUrl}${socialLinks.resume}`}
               </pre>
             </div>
 
@@ -93,7 +93,7 @@ Resume: ${socialLinks.resume}`}
               <div className="text-sm text-white/70">
                 <p className="font-medium text-white">{aiAgentProfile.education.degree}</p>
                 <p>{aiAgentProfile.education.school}</p>
-                <p>Expected: {aiAgentProfile.education.graduation}</p>
+                <p>{aiAgentProfile.education.graduation}</p>
                 <p>CGPA: {aiAgentProfile.education.cgpa}</p>
               </div>
             </div>
@@ -121,7 +121,7 @@ Resume: ${socialLinks.resume}`}
             {/* Skills */}
             <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
               <h2 className="text-lg font-semibold text-white mb-4">Skills</h2>
-              <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed">
+              <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
 {`Languages: ${aiAgentProfile.skills.languages.join(", ")}
 Frontend: ${aiAgentProfile.skills.frontend.join(", ")}
 Backend: ${aiAgentProfile.skills.backend.join(", ")}
@@ -139,14 +139,14 @@ AI / ML: ${aiAgentProfile.skills.ai.join(", ")}`}
                   <div key={project.id} className="text-sm text-white/70">
                     <p className="font-medium text-white">{project.title}</p>
                     <p className="leading-relaxed">{project.description}</p>
-                    <p className="mt-1 text-white/50">
+                    <p className="mt-1 text-white/60">
                       Tags: {project.tags.join(", ")}
                     </p>
                     {project.githubUrl && (
-                      <p className="text-cyan-400/80">GitHub: {project.githubUrl}</p>
+                      <p className="text-cyan-400/80 [overflow-wrap:anywhere]">GitHub: {project.githubUrl}</p>
                     )}
                     {project.liveUrl && (
-                      <p className="text-cyan-400/80">Live: {project.liveUrl}</p>
+                      <p className="text-cyan-400/80 [overflow-wrap:anywhere]">Live: {project.liveUrl}</p>
                     )}
                   </div>
                 ))}
@@ -166,7 +166,7 @@ AI / ML: ${aiAgentProfile.skills.ai.join(", ")}`}
             {/* Raw JSON */}
             <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
               <h2 className="text-lg font-semibold text-white mb-4">Raw JSON</h2>
-              <pre className="text-xs text-white/60 whitespace-pre-wrap font-mono leading-relaxed overflow-x-auto">
+              <pre className="text-xs text-white/60 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
                 {JSON.stringify(aiAgentProfile, null, 2)}
               </pre>
             </div>

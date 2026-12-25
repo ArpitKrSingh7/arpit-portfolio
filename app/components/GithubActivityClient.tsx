@@ -35,7 +35,6 @@ export default function GithubActivityClient({
   weeks,
   total,
   longestStreak,
-  currentStreak,
   username,
   profileUrl,
   publicRepos,
@@ -44,7 +43,6 @@ export default function GithubActivityClient({
   weeks: ContributionDay[][];
   total: number;
   longestStreak: number;
-  currentStreak: number;
   username: string;
   profileUrl: string;
   publicRepos: number;
@@ -66,12 +64,17 @@ export default function GithubActivityClient({
     }
   });
 
+  // A partial first month sits too close to the next label to be readable.
+  if (monthLabels.length > 1 && monthLabels[1].index - monthLabels[0].index < 3) {
+    monthLabels.shift();
+  }
+
   return (
-    <section className="max-w-4xl w-full mx-auto px-4 py-10">
+    <section className="max-w-5xl w-full mx-auto px-5 sm:px-6 py-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="text-xl font-semibold text-black dark:text-white">GitHub Activity</h2>
-          <p className="text-sm mt-1 text-black/40 dark:text-white/40">
+          <h2 className="text-2xl font-semibold tracking-tight text-black dark:text-white">GitHub Activity</h2>
+          <p className="text-sm mt-1 text-black/40 dark:text-white/60">
             {total.toLocaleString()} contributions in the last year
           </p>
         </div>
@@ -79,30 +82,26 @@ export default function GithubActivityClient({
           href={profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs transition-colors duration-150 hover:text-black/70 dark:hover:text-white/70 text-black/35 dark:text-white/35"
+          className="text-xs transition-colors duration-150 hover:text-black/70 dark:hover:text-white/70 text-black/35 dark:text-white/60"
         >
           @{username} on GitHub →
         </a>
       </div>
 
       <div className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.02] transition-colors duration-500">
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
           <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/40 mb-1">Contributions</p>
+            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Contributions</p>
             <p className="text-xl font-semibold text-black dark:text-white">
               {total.toLocaleString()}
             </p>
           </div>
           <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/40 mb-1">Current Streak</p>
-            <p className="text-xl font-semibold text-black dark:text-white">{currentStreak}d</p>
-          </div>
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/40 mb-1">Longest Streak</p>
+            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Longest Streak</p>
             <p className="text-xl font-semibold text-black dark:text-white">{longestStreak}d</p>
           </div>
           <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
-            <p className="text-xs text-black/40 dark:text-white/40 mb-1">Repos · Followers</p>
+            <p className="text-xs text-black/40 dark:text-white/60 mb-1">Repos · Followers</p>
             <p className="text-xl font-semibold text-black dark:text-white">
               {publicRepos} · {followers}
             </p>
@@ -124,7 +123,7 @@ export default function GithubActivityClient({
                     style={{ width: "11px" }}
                   >
                     {label && (
-                      <span className="text-[10px] whitespace-nowrap text-black/30 dark:text-white/30">
+                      <span className="text-[10px] whitespace-nowrap text-black/30 dark:text-white/60">
                         {label.label}
                       </span>
                     )}
@@ -170,7 +169,7 @@ export default function GithubActivityClient({
           </div>
         </div>
 
-        <div className="mt-4 flex items-center gap-3 text-xs text-black/40 dark:text-white/40">
+        <div className="mt-4 flex items-center gap-3 text-xs text-black/40 dark:text-white/60">
           <span>Less</span>
           {[0, 1, 2, 3, 4].map((level) => (
             <div

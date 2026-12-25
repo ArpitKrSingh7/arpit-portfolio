@@ -1,25 +1,22 @@
 "use client";
 import { useEffect, useState } from "react";
 
+// Always India time, whatever timezone the visitor is in.
+const formatter = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Kolkata",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+
 export default function Clock() {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
-    const update = () => {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const ss = String(now.getSeconds()).padStart(2, "0");
-      setTime(`${hh}:${mm}:${ss}`);
-    };
+    const update = () => setTime(formatter.format(new Date()));
     update();
     const interval = setInterval(update, 1000);
     return () => clearInterval(interval);
   }, []);
 
-  if (!time) {
-    return <span className="inline-block w-[60px] opacity-0">00:00:00</span>;
-  }
-
-  return <span>{time}</span>;
+  return <span className="tabular-nums">{time ?? "--:--"}</span>;
 }
