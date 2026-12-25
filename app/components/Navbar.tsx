@@ -14,7 +14,7 @@ export default function Navbar() {
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0a0d10]/85 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-background/80 backdrop-blur-md">
       <nav
         aria-label="Main"
         className="max-w-5xl mx-auto px-5 sm:px-6 h-14 flex items-center justify-between gap-3"

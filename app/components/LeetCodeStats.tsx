@@ -24,17 +24,17 @@ export default async function LeetCodeStats() {
       </div>
 
       <div
-        className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.02] transition-colors duration-500"
+        className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-surface transition-colors duration-500"
       >
         {stats ? (
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
               <p className="text-xs text-black/40 dark:text-white/60 mb-1">Problems Solved</p>
               <p className="text-2xl font-semibold text-black dark:text-white">
                 {stats.solved}
               </p>
             </div>
-            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] flex flex-col justify-center transition-colors duration-500">
+            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] flex flex-col justify-center transition-colors duration-500">
               <p className="text-xs text-black/40 dark:text-white/60 mb-1">Easy / Medium / Hard</p>
               <div className="w-full h-2 flex rounded-full overflow-hidden mb-3 bg-black/10 dark:bg-white/10 mt-2">
                 <div style={{ width: `${(stats.easy / stats.solved) * 100}%` }} className="bg-emerald-500 dark:bg-emerald-400" />
@@ -57,13 +57,13 @@ export default async function LeetCodeStats() {
                 </div>
               </div>
             </div>
-            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
               <p className="text-xs text-black/40 dark:text-white/60 mb-1">Global Ranking</p>
               <p className="text-2xl font-semibold text-black dark:text-white">
                 {stats.ranking.toLocaleString()}
               </p>
             </div>
-            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+            <div className="rounded-lg p-4 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
               <p className="text-xs text-black/40 dark:text-white/60 mb-1">Contest Rating</p>
               <p className="text-2xl font-semibold text-black dark:text-white">
                 {stats.contestRating || "—"}

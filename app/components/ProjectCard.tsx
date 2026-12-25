@@ -7,8 +7,8 @@ export type ProjectWithStats = Project & { stars: number; forks: number };
 
 export default function ProjectCard({ project }: { project: ProjectWithStats }) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#11161a] transition-colors hover:border-white/25">
-      <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-[#0d1318]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-surface transition duration-300 hover:-translate-y-1 hover:border-cyan-300/50">
+      <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-background">
         <Image
           src={project.thumbnail}
           alt=""
@@ -32,7 +32,7 @@ export default function ProjectCard({ project }: { project: ProjectWithStats }) 
         <p className="mt-2 text-[15px] leading-relaxed text-white/70">
           {project.description}
         </p>
-        <p className="mt-4 mb-5 text-sm leading-relaxed text-white/55">
+        <p className="mt-4 mb-5 text-sm leading-relaxed text-white/65">
           {project.tags.join(", ")}
         </p>
 

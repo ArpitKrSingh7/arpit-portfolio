@@ -64,13 +64,14 @@ export default function Intro() {
           </div>
         </div>
 
-        <div className="relative w-32 sm:w-56 lg:w-64 aspect-[4/5] flex-shrink-0 overflow-hidden rounded-2xl bg-white/5">
+        <div className="relative w-32 sm:w-56 lg:w-64 aspect-[4/5] flex-shrink-0 rounded-2xl bg-surface before:absolute before:inset-0 before:translate-x-3 before:translate-y-3 before:rounded-2xl before:bg-cyan-300 sm:before:translate-x-4 sm:before:translate-y-4">
           <Image
             src="/arpit.webp"
             alt="Portrait of Arpit Kumar Singh"
             fill
-            sizes="(max-width: 640px) 128px, 256px"
-            className="object-cover"
+            // Already sized and compressed; optimizing again visibly softens it.
+            unoptimized
+            className="rounded-2xl object-cover"
             preload
           />
         </div>

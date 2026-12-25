@@ -88,19 +88,19 @@ export default function GithubActivityClient({
         </a>
       </div>
 
-      <div className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.02] transition-colors duration-500">
+      <div className="w-full rounded-xl p-5 border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-surface transition-colors duration-500">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
             <p className="text-xs text-black/40 dark:text-white/60 mb-1">Contributions</p>
             <p className="text-xl font-semibold text-black dark:text-white">
               {total.toLocaleString()}
             </p>
           </div>
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
             <p className="text-xs text-black/40 dark:text-white/60 mb-1">Longest Streak</p>
             <p className="text-xl font-semibold text-black dark:text-white">{longestStreak}d</p>
           </div>
-          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
+          <div className="rounded-lg p-3 bg-black/[0.03] dark:bg-background/60 border border-black/[0.06] dark:border-white/[0.06] transition-colors duration-500">
             <p className="text-xs text-black/40 dark:text-white/60 mb-1">Repos · Followers</p>
             <p className="text-xl font-semibold text-black dark:text-white">
               {publicRepos} · {followers}

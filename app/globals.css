@@ -4,13 +4,15 @@
 
 :root {
   color-scheme: dark;
-  --background: #0a0d10;
+  --background: #0f1c2a;
+  --surface: #182a3b;
   --foreground: #e8edf0;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -52,4 +54,25 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Page backdrop: light falling from the top, fading into the base blue. */
+.page-backdrop {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 900px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 75% at 82% 0%, rgb(34 168 190 / 0.34), transparent 70%),
+    radial-gradient(55% 70% at 8% 0%, rgb(58 96 190 / 0.32), transparent 70%);
+}
+
+.page-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.13) 1px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, #000, transparent 75%);
 }

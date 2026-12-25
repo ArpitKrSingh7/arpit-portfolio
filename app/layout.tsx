@@ -79,7 +79,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="relative isolate min-h-full flex flex-col bg-background text-foreground">
+        <div className="page-backdrop" aria-hidden="true" />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="dark"

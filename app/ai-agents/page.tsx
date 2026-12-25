@@ -63,7 +63,7 @@ export default function AIAgentsPage() {
 
           <div className="space-y-8">
             {/* Identity */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Identity</h2>
               <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
 {`Name: ${aiAgentProfile.name}
@@ -80,7 +80,7 @@ Resume: ${siteUrl}${socialLinks.resume}`}
             </div>
 
             {/* Summary */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Summary</h2>
               <p className="text-sm text-white/70 leading-relaxed">
                 {aiAgentProfile.summary}
@@ -88,7 +88,7 @@ Resume: ${siteUrl}${socialLinks.resume}`}
             </div>
 
             {/* Education */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Education</h2>
               <div className="text-sm text-white/70">
                 <p className="font-medium text-white">{aiAgentProfile.education.degree}</p>
@@ -99,7 +99,7 @@ Resume: ${siteUrl}${socialLinks.resume}`}
             </div>
 
             {/* Experience */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Experience</h2>
               <div className="space-y-6">
                 {aiAgentProfile.experience.map((exp) => (
@@ -119,7 +119,7 @@ Resume: ${siteUrl}${socialLinks.resume}`}
             </div>
 
             {/* Skills */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Skills</h2>
               <pre className="text-sm text-white/70 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
 {`Languages: ${aiAgentProfile.skills.languages.join(", ")}
@@ -132,7 +132,7 @@ AI / ML: ${aiAgentProfile.skills.ai.join(", ")}`}
             </div>
 
             {/* Projects */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Projects</h2>
               <div className="space-y-6">
                 {aiAgentProfile.projects.map((project) => (
@@ -154,7 +154,7 @@ AI / ML: ${aiAgentProfile.skills.ai.join(", ")}`}
             </div>
 
             {/* Achievements */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Achievements</h2>
               <ul className="list-disc list-inside text-sm text-white/70 space-y-1">
                 {aiAgentProfile.achievements.map((achievement, i) => (
@@ -164,7 +164,7 @@ AI / ML: ${aiAgentProfile.skills.ai.join(", ")}`}
             </div>
 
             {/* Raw JSON */}
-            <div className="rounded-xl p-6 border border-white/[0.08] bg-white/[0.02]">
+            <div className="rounded-xl p-6 border border-white/[0.08] bg-surface">
               <h2 className="text-lg font-semibold text-white mb-4">Raw JSON</h2>
               <pre className="text-xs text-white/60 whitespace-pre-wrap font-mono leading-relaxed [overflow-wrap:anywhere]">
                 {JSON.stringify(aiAgentProfile, null, 2)}
